@@ -1,4 +1,4 @@
-# prom-resp
+# prom-resp-handoff
 
 Artifact-only repository for ChatGPT ↔ Codex handoffs.
 
