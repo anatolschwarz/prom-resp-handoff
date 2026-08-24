@@ -1,0 +1,7 @@
+Synthetic opaque diff artifact for prom-resp end-to-end validation.
+This file deliberately contains validation text rather than a Git patch.
+
+Session token: s-20260824-e2e-chatgpt
+Handoff project: prom-resp-e2e
+Artifact: diff
+Unique marker: PROM_RESP_E2E_DIFF_20260824_D4B821
