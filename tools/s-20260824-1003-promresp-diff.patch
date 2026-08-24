@@ -1,0 +1,438 @@
+diff --git a/prom-resp/PROM_RESP_SETUP.md b/prom-resp/PROM_RESP_SETUP.md
+new file mode 100644
+index 0000000..cad9ac4
+--- /dev/null
++++ b/prom-resp/PROM_RESP_SETUP.md
+@@ -0,0 +1,166 @@
++# ChatGPT ↔ Codex Handoff Setup
++
++## Components
++
++- Maintained tool: `/home/anatolschwartz/CodeRoot/tools/prom-resp`
++- Local handoff repository: `/home/anatolschwartz/CodeRoot/prom-resp-handoff`
++- Handoff remote: `git@github-prom-resp:anatolschwartz/prom-resp.git`
++
++The calling Codex session generates response and diff artifacts in its own Git
++project or under `/tmp`. It passes those source paths to the maintained tool.
++The tool resolves and writes the handoff repository internally, so neither the
++calling project nor the orchestrator needs its local path or Git details.
++
++## Tool configuration
++
++Configure the handoff repository in the `tools` repository's local Git config:
++
++```bash
++git -C /home/anatolschwartz/CodeRoot/tools config --local \
++  prom-resp.handoffDir /home/anatolschwartz/CodeRoot/prom-resp-handoff
++```
++
++`PROM_RESP_HANDOFF_DIR` may override this setting for testing. The configured
++path must be an existing Git working-tree root on branch `main`.
++
++The handoff repository uses the dedicated SSH host `github-prom-resp` and its
++write-enabled deploy key. Never store or copy the private key into a repository.
++
++## Source artifacts
++
++Run the tool from inside the calling project's Git working tree. Both source
++files must be regular, non-symbolic-link files located inside that project or
++under `/tmp`, but not inside the project's Git administrative directory.
++
++Their basenames must be:
++
++```text
++<session-token>-response.md
++<session-token>-diff.patch
++```
++
++Use a temporary directory outside the calling Git worktree by default. This
++prevents the handoff artifacts from appearing in the source diff. If a
++project-local directory is used instead, it must be excluded from the generated
++diff and from source-project commits.
++
++The response file contains the exact final response. The operational prompt
++must explicitly define what the diff represents, such as the current working
++tree, staged checkpoint, or a specific commit.
++
++## Invocation
++
++Without a project, artifacts are published at the handoff repository root:
++
++```bash
++/home/anatolschwartz/CodeRoot/tools/prom-resp/push-response.sh \
++  <session-token> \
++  --response <source-response-path> \
++  --diff <source-diff-path>
++```
++
++With a project, artifacts are published under `<project>/`:
++
++```bash
++/home/anatolschwartz/CodeRoot/tools/prom-resp/push-response.sh \
++  <session-token> <project> \
++  --response <source-response-path> \
++  --diff <source-diff-path>
++```
++
++Add `--remove-source` to delete both source files only after the Git push
++succeeds. Without it, the source files remain in place.
++
++The tool creates the project directory when needed, copies both artifacts to
++their canonical destination names, refuses unrelated staged handoff files,
++commits changed artifacts, pulls/rebases `origin main`, and pushes `main`.
++
++## Handoff repository layout
++
++Legacy/no-project invocation:
++
++```text
++<handoff-repository>/
++  <session-token>-response.md
++  <session-token>-diff.patch
++```
++
++Project-scoped invocation:
++
++```text
++<handoff-repository>/
++  <project>/
++    <session-token>-response.md
++    <session-token>-diff.patch
++```
++
++## Future orchestrator prompt contract
++
++Future operational prompts should provide:
++
++- the fixed session token;
++- the project identifier, when project-scoped layout is required;
++- the required response contents;
++- the exact source of the diff;
++- local source paths outside the diff being generated;
++- the maintained `push-response.sh` invocation.
++
++They must not expose or instruct Codex to write into the internal handoff
++repository. A normal project-scoped handoff instruction is:
++
++```text
++Session token: <session-token>
++Handoff project: <project>
++Diff artifact: <explicit working-tree, staged, or commit diff requirement>
++
++After implementation and validation:
++1. Create /tmp/prom-resp/<session-token>/.
++2. Write the exact final response to
++   /tmp/prom-resp/<session-token>/<session-token>-response.md.
++3. Generate the required diff at
++   /tmp/prom-resp/<session-token>/<session-token>-diff.patch.
++4. Run exactly:
++   /home/anatolschwartz/CodeRoot/tools/prom-resp/push-response.sh \
++     <session-token> <project> \
++     --response /tmp/prom-resp/<session-token>/<session-token>-response.md \
++     --diff /tmp/prom-resp/<session-token>/<session-token>-diff.patch \
++     --remove-source
++5. Claim handoff success only after the push succeeds, then print the same final
++   response normally.
++```
++
++`docs/CODEX_PROMPTS.md` in calling projects is a historical prompt archive.
++Existing prompt bodies and their obsolete commands remain unchanged as evidence;
++they are not current operating instructions.
++
++## Codex permissions
++
++Calling projects use their normal `workspace-write` sandbox. The handoff
++repository must not be added as a writable root because Codex writes only the
++local source artifacts.
++
++The approved command rule should allow only the maintained executable:
++
++```text
++/home/anatolschwartz/CodeRoot/tools/prom-resp/push-response.sh
++```
++
++That command performs the protected handoff-repository Git and network
++operations. Restart Codex after changing project configuration or user command
++rules.
++
++## Deferred provider setup documentation
++
++Research and document the current official setup requirements before treating
++provider integration documentation as complete:
++
++- GitHub repository, deploy-key, access, and branch settings required for the
++  publishing side;
++- ChatGPT GitHub connection, repository selection, and required permissions;
++- Claude.ai GitHub connection, repository selection, and required permissions;
++- equivalent setup for any other handoff consumer;
++- least-privilege guidance for private repositories;
++- verification and troubleshooting steps for each provider.
++
++Verify these requirements against each provider's current official
++documentation when this work is resumed. Do not fill them in from memory.
+diff --git a/prom-resp/prom-resp-common.sh b/prom-resp/prom-resp-common.sh
+new file mode 100644
+index 0000000..7c54e02
+--- /dev/null
++++ b/prom-resp/prom-resp-common.sh
+@@ -0,0 +1,103 @@
++prom_resp_validate_component() {
++  local label="$1"
++  local value="$2"
++
++  [[ -n "$value" &&
++    "$value" != "." &&
++    "$value" != ".." &&
++    "$value" != */* &&
++    "$value" != *$'\n'* &&
++    "$value" != *$'\r'* ]] || {
++    echo "$label must be a nonempty single path component: $value" >&2
++    exit 1
++  }
++}
++
++prom_resp_set_identity() {
++  token="$1"
++  project="${2:-}"
++  prom_resp_validate_component "Session token" "$token"
++
++  if [[ -n "$project" ]]; then
++    prom_resp_validate_component "Project" "$project"
++    [[ "$project" != ".git" ]] || {
++      echo "Project must not name the Git administrative directory: $project" >&2
++      exit 1
++    }
++    artifact_prefix="$project/"
++  else
++    artifact_prefix=""
++  fi
++
++  response_file="${artifact_prefix}${token}-response.md"
++  diff_file="${artifact_prefix}${token}-diff.patch"
++  commit_target="${artifact_prefix}${token}"
++}
++
++prom_resp_resolve_repo() {
++  local script_dir="$1"
++  local handoff_dir="${PROM_RESP_HANDOFF_DIR:-}"
++  local git_root
++
++  if [[ -z "$handoff_dir" ]]; then
++    handoff_dir="$(git -C "$script_dir" config --local --get prom-resp.handoffDir 2>/dev/null || true)"
++  fi
++
++  [[ -n "$handoff_dir" ]] || {
++    echo "Missing handoff repository setting: prom-resp.handoffDir" >&2
++    exit 1
++  }
++
++  [[ "$handoff_dir" == /* ]] || {
++    echo "Handoff repository path must be absolute: $handoff_dir" >&2
++    exit 1
++  }
++
++  [[ -d "$handoff_dir" ]] || {
++    echo "Handoff repository directory does not exist: $handoff_dir" >&2
++    exit 1
++  }
++
++  repo="$(cd -- "$handoff_dir" && pwd -P)"
++  git_root="$(git -C "$repo" rev-parse --show-toplevel 2>/dev/null || true)"
++
++  [[ -n "$git_root" ]] || {
++    echo "Handoff repository path is not in a Git working tree: $repo" >&2
++    exit 1
++  }
++
++  git_root="$(cd -- "$git_root" && pwd -P)"
++  [[ "$repo" == "$git_root" ]] || {
++    echo "Handoff repository path is not the Git working-tree root: $repo" >&2
++    exit 1
++  }
++}
++
++prom_resp_resolve_source() {
++  local label="$1"
++  local source_path="$2"
++  local expected_name="$3"
++  local source_root="$4"
++  local resolved
++
++  [[ ! -L "$source_path" && -f "$source_path" ]] || {
++    echo "$label must be an existing regular, non-symbolic-link file: $source_path" >&2
++    exit 1
++  }
++
++  resolved="$(realpath -e -- "$source_path")"
++  [[ "${resolved##*/}" == "$expected_name" ]] || {
++    echo "$label filename must be $expected_name: $resolved" >&2
++    exit 1
++  }
++
++  case "$resolved" in
++    "$source_root"/* | /tmp/*) ;;
++    *)
++      echo "$label must be inside the calling Git project or /tmp: $resolved" >&2
++      exit 1
++      ;;
++  esac
++
++  printf '%s\n' "$resolved"
++}
+diff --git a/prom-resp/push-response.sh b/prom-resp/push-response.sh
+new file mode 100755
+index 0000000..3ca637c
+--- /dev/null
++++ b/prom-resp/push-response.sh
+@@ -0,0 +1,151 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
++# shellcheck source=prom-resp-common.sh
++source "$script_dir/prom-resp-common.sh"
++
++usage() {
++  echo "Usage: push-response.sh <session-token> [project] --response <path> --diff <path> [--remove-source]" >&2
++  exit 1
++}
++
++(( $# >= 1 )) || usage
++
++token_arg="$1"
++shift
++project_arg=""
++
++if (( $# )) && [[ "$1" != --* ]]; then
++  project_arg="$1"
++  shift
++fi
++
++response_arg=""
++diff_arg=""
++remove_source=false
++
++while (( $# )); do
++  case "$1" in
++    --response)
++      (( $# >= 2 )) || usage
++      [[ -z "$response_arg" ]] || usage
++      response_arg="$2"
++      shift 2
++      ;;
++    --diff)
++      (( $# >= 2 )) || usage
++      [[ -z "$diff_arg" ]] || usage
++      diff_arg="$2"
++      shift 2
++      ;;
++    --remove-source)
++      $remove_source && usage
++      remove_source=true
++      shift
++      ;;
++    *)
++      usage
++      ;;
++  esac
++done
++
++[[ -n "$response_arg" && -n "$diff_arg" ]] || usage
++
++prom_resp_set_identity "$token_arg" "$project_arg"
++
++caller_dir="$(pwd -P)"
++source_root="$(git -C "$caller_dir" rev-parse --show-toplevel 2>/dev/null || true)"
++[[ -n "$source_root" && "$source_root" != "/" ]] || {
++  echo "Run push-response.sh from inside the calling project's Git working tree" >&2
++  exit 1
++}
++source_root="$(cd -- "$source_root" && pwd -P)"
++source_git_dir="$(git -C "$source_root" rev-parse --absolute-git-dir)"
++source_git_dir="$(cd -- "$source_git_dir" && pwd -P)"
++
++response_source="$(prom_resp_resolve_source "Response source" "$response_arg" "$token-response.md" "$source_root")"
++diff_source="$(prom_resp_resolve_source "Diff source" "$diff_arg" "$token-diff.patch" "$source_root")"
++
++for source in "$response_source" "$diff_source"; do
++  case "$source" in
++    "$source_git_dir"/*)
++      echo "Artifact source must not be inside the calling project's Git directory: $source" >&2
++      exit 1
++      ;;
++  esac
++done
++
++prom_resp_resolve_repo "$script_dir"
++
++cd "$repo"
++
++branch="$(git branch --show-current)"
++[[ "$branch" == "main" ]] || {
++  echo "Handoff repository must be on branch main, not: ${branch:-detached HEAD}" >&2
++  exit 1
++}
++
++case "$response_source" in
++  "$repo"/*)
++    echo "Response source must be outside the handoff repository: $response_source" >&2
++    exit 1
++    ;;
++esac
++case "$diff_source" in
++  "$repo"/*)
++    echo "Diff source must be outside the handoff repository: $diff_source" >&2
++    exit 1
++    ;;
++esac
++
++unrelated_staged=()
++while IFS= read -r -d '' file; do
++  if [[ "$file" != "$response_file" && "$file" != "$diff_file" ]]; then
++    unrelated_staged+=("$file")
++  fi
++done < <(git diff --cached --name-only -z)
++
++if (( ${#unrelated_staged[@]} )); then
++  echo "Refusing to commit unrelated staged files:" >&2
++  printf '  %s\n' "${unrelated_staged[@]}" >&2
++  exit 1
++fi
++
++if [[ -n "$project" ]]; then
++  project_dir="$repo/$project"
++
++  [[ ! -L "$project_dir" ]] || {
++    echo "Project path must not be a symbolic link: $project_dir" >&2
++    exit 1
++  }
++  [[ ! -e "$project_dir" || -d "$project_dir" ]] || {
++    echo "Project path exists and is not a directory: $project_dir" >&2
++    exit 1
++  }
++
++  mkdir -p -- "$project_dir"
++fi
++
++for file in "$response_file" "$diff_file"; do
++  [[ ! -L "$file" ]] || {
++    echo "Artifact destination must not be a symbolic link: $repo/$file" >&2
++    exit 1
++  }
++done
++
++cp -- "$response_source" "$response_file"
++cp -- "$diff_source" "$diff_file"
++
++git add -- "$response_file" "$diff_file"
++
++if ! git diff --cached --quiet -- "$response_file" "$diff_file"; then
++  git commit -m "Add response $commit_target"
++fi
++
++git pull --rebase origin main
++git push origin main
++
++if $remove_source; then
++  rm -- "$response_source" "$diff_source"
++fi
