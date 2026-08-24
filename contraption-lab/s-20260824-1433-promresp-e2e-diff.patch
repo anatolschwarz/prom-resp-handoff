@@ -1,0 +1,96 @@
+diff --git a/docs/CODEX_PROMPTS.md b/docs/CODEX_PROMPTS.md
+index 69e764f..1853f32 100644
+--- a/docs/CODEX_PROMPTS.md
++++ b/docs/CODEX_PROMPTS.md
+@@ -4592,6 +4592,91 @@ Ensure response + diff reflect the FINAL working tree.
+ 
+ Then STOP.
+ 
++This is a prom-resp end-to-end test only.
++
++Do not implement, modify, test, or inspect any Contraption Lab feature or gameplay code.
++
++The real Contraption Lab worktree is:
++
++`/home/anatolschwartz/CodeRoot/contraption-lab`
++
++Do not modify, stash, reset, commit, or push anything in that worktree.
++
++Session token: `s-20260824-1433-promresp-e2e`
++Handoff project: `contraption-lab`
++
++Response marker:
++`PROM_RESP_E2E_RESPONSE_20260824_CL02`
++
++Diff marker:
++`PROM_RESP_E2E_DIFF_20260824_CL02`
++
++Create an isolated temporary Git worktree from the current `HEAD` of:
++
++`/home/anatolschwartz/CodeRoot/contraption-lab`
++
++at:
++
++`/tmp/contraption-lab-promresp-e2e-s-20260824-1433`
++
++Use a detached worktree. Do not create or modify a branch.
++
++Inside that temporary worktree:
++
++1. Append THIS FULL ORIGINAL PROMPT VERBATIM to `docs/CODEX_PROMPTS.md`.
++   Do not alter existing historical entries.
++
++2. Make no other source-repository changes.
++
++3. Verify that the only modified source file in the temporary worktree is:
++   `docs/CODEX_PROMPTS.md`
++
++4. Create:
++   `/tmp/prom-resp/s-20260824-1433-promresp-e2e/`
++
++5. Generate a diff containing only the temporary worktree's `docs/CODEX_PROMPTS.md` change and write it to:
++
++   `/tmp/prom-resp/s-20260824-1433-promresp-e2e/s-20260824-1433-promresp-e2e-diff.patch`
++
++   The diff must contain:
++   `PROM_RESP_E2E_DIFF_20260824_CL02`
++
++6. Write exactly this final response to:
++
++   `/tmp/prom-resp/s-20260824-1433-promresp-e2e/s-20260824-1433-promresp-e2e-response.md`
++
++   Exact response:
++
++   `PROM_RESP_E2E_RESPONSE_20260824_CL02`
++
++   `prom-resp isolated-worktree E2E handoff published successfully.`
++
++   `Prompt archive was appended in the isolated temporary worktree.`
++
++   `Diff scope: docs/CODEX_PROMPTS.md only.`
++
++   `The real Contraption Lab working-tree files and pending changes were not modified.`
++
++   `The Contraption Lab repository was not committed or pushed.`
++
++7. From inside the isolated temporary Contraption Lab worktree, run exactly:
++
++   `/home/anatolschwartz/CodeRoot/tools/prom-resp/push-response.sh s-20260824-1433-promresp-e2e contraption-lab --response /tmp/prom-resp/s-20260824-1433-promresp-e2e/s-20260824-1433-promresp-e2e-response.md --diff /tmp/prom-resp/s-20260824-1433-promresp-e2e/s-20260824-1433-promresp-e2e-diff.patch --remove-source`
++
++Do not write directly into the handoff repository.
++
++Do not run handoff-repository `git add`, `git commit`, `git pull`, or `git push` directly. The maintained publisher owns those operations.
++
++Do not commit or push the Contraption Lab repository.
++
++Claim handoff success only after `push-response.sh` completes successfully.
++
++After successful publication, leave the isolated temporary worktree in place and report its path. Do not remove it yet.
++
++Print exactly the same final response written to the response artifact.
++
++If any step fails, do not claim success. Report the failed step and exact error normally.
++
+ Continue Phase 2 #32 from the CURRENT working tree.
+ 
+ Session token:
