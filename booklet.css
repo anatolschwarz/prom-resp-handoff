@@ -246,10 +246,7 @@ legend { display: block; margin-block-end: .35rem; font-weight: 800; }
 .guide-card dt { font-weight: 800; margin-block-start: .6rem; }
 .guide-card dd { margin-inline-start: 0; }
 .guide-diagram { max-width: 38rem; margin-inline: auto; border-radius: .85rem; overflow: hidden; }
-.guide-card pre {
-  background: #173a38; color: #f5fff9; padding: .8rem 1rem; font-size: .91rem;
-  overflow: auto; border-radius: .8rem; margin: 0;
-}
+
 code { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, monospace; }
 .signal { font-weight: 800; white-space: nowrap; }
 .credits { margin-block-start: 1rem; padding: .65rem 1rem; background: var(--mint); border-radius: .85rem; }
@@ -312,6 +309,6 @@ code { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, monospa
     margin-block: .6rem; break-inside: avoid;
   }
   .guide-diagram { max-width: 27rem; }
-  .guide-card pre { background: #f5f5f5; color: #000; white-space: pre-wrap; border: 1px solid #aaa; }
+
   .credits { display: none; }
 }

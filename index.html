@@ -246,7 +246,7 @@
             <li>נגד אחד של <bdi>220 Ω</bdi>. בדגם עם ארבע טבעות, חפשו אדום, אדום, חום, זהב. במקרה של ספק, מדדו כשהנגד מנותק.</li>
             <li>שני חוטי חיבור זכר־זכר. אדום ל־<bdi>D8</bdi> ושחור ל־<bdi>GND</bdi> יעזרו לעקוב אחר התרשים.</li>
           </ul>
-          <p>התקן מראש את <a href="https://www.arduino.cc/en/software">Arduino IDE</a> במחשב. פתח את הקובץ <bdi>KesemHaor.ino</bdi> בתיקייה בשם <bdi>KesemHaor</bdi>. אם התוכנה מציעה ליצור את התיקייה עבור הקובץ, אשר את ההצעה. בדוק מראש שהלוח והכבל מזוהים.</p>
+          <p>התקן מראש את <a href="https://www.arduino.cc/en/software">Arduino IDE</a> במחשב ובדוק שהלוח והכבל מזוהים.</p>
         </div>
         <div class="guide-card">
           <h3>בונים יחד</h3>
@@ -283,24 +283,9 @@
           </ol>
         </div>
         <div class="guide-card">
-          <h3>הקוד המלא</h3>
-          <pre dir="ltr"><code id="sketch-source">const byte LED_PIN = 8;
-const bool BLINK_LED = true;
-const unsigned long STEP_MS = 500;
-
-void setup() {
-  pinMode(LED_PIN, OUTPUT);
-  digitalWrite(LED_PIN, HIGH);
-}
-
-void loop() {
-  if (BLINK_LED) {
-    delay(STEP_MS);
-    digitalWrite(LED_PIN, LOW);
-    delay(STEP_MS);
-    digitalWrite(LED_PIN, HIGH);
-  }
-}</code></pre>
+          <h3>קובץ התרגיל</h3>
+          <p>פתח את <bdi>KesemHaor.ino</bdi> ב־<bdi>Arduino IDE</bdi>. בחוברת המקומית הקובץ נמצא בתיקייה <bdi>assets/KesemHaor</bdi>. בחוברת המקוונת השתמש בכפתור ההורדה.</p>
+          <p>ערוך ושמור את הקובץ לפני ההעלאה ללוח. אם <bdi>Arduino IDE</bdi> מציע ליצור עבורו תיקייה בשם <bdi>KesemHaor</bdi>, אשר את ההצעה.</p>
         </div>
         <div class="guide-card">
           <h3>מה קורה במעגל?</h3>

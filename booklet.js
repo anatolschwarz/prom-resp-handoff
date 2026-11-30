@@ -138,9 +138,9 @@ medalButton.addEventListener("click", () => {
   document.querySelector("#medal-result").textContent = "הַמֵּדַלְיָה שֶׁלָּךְ, מַמְצִיאָה צְעִירָה!";
 });
 
-const sketchLink = document.querySelector("#download-sketch");
-const sketchSource = document.querySelector("#sketch-source").textContent + "\n";
-sketchLink.href = URL.createObjectURL(new Blob([sketchSource], { type: "text/plain;charset=utf-8" }));
+if (location.protocol === "file:") {
+  document.querySelector("#download-sketch").hidden = true;
+}
 
 document.querySelector("#print-guide").addEventListener("click", () => window.print());
 
