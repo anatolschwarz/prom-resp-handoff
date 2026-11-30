@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="קסם האור, הפעילות הראשונה במעבדה הקטנה שלי. בונות מעגל עם נורית ומגלות איך גורמים לה להבהב.">
+  <meta name="theme-color" content="#f6faf3">
+  <title>קֶסֶם הָאוֹר · הַמַּעְבָּדָה הַקְּטַנָּה שֶׁלִּי</title>
+  <link rel="stylesheet" href="booklet.css">
+  <script src="booklet.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main-content">דַּלְּגִי לַתֹּכֶן</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand" href="#intro"><span class="brand-mark" aria-hidden="true">✳</span> הַמַּעְבָּדָה הַקְּטַנָּה שֶׁלִּי</a>
+      <a class="grandpa-link" href="#guide">מַדְרִיךְ לְסַבָּא</a>
+    </div>
+    <nav class="shell chapter-nav" aria-label="פִּרְקֵי הַחוֹבֶרֶת">
+      <a href="#intro" aria-current="page">פְּתִיחָה</a>
+      <a href="#parts">הַחֲלָקִים</a>
+      <a href="#science">רֶגַע שֶׁל מַדָּע</a>
+      <a href="#build">בּוֹאִי נִבְנֶה</a>
+      <a href="#play">נִסּוּיִים</a>
+      <a href="#recap">מָה גִּלִּינוּ?</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="main-content">
+    <section id="intro" class="chapter hero" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="hero-series">הַיּוֹם אֲנַחְנוּ מַמְצִיאוֹת!</p>
+        <h1 id="intro-title" tabindex="-1">קֶסֶם הָאוֹר</h1>
+        <p class="lead">נִיצוֹץ הָרוֹבּוֹט מָצָא נוּרִית קְטַנָּה. הִיא כְּבוּיָה. הַאִם תּוּכְלִי לְהַדְלִיק אוֹתָהּ עִם סַבָּא?</p>
+        <div class="actions">
+          <a class="button primary" href="#parts">נַכִּיר אֶת הַחֲלָקִים</a>
+          <button class="button listen" type="button" data-audio="intro"><span aria-hidden="true">♪</span> <span class="audio-label">הַקְשִׁיבִי לַסִּפּוּר</span></button>
+        </div>
+      </div>
+      <img class="hero-art" src="assets/cover-clean-shaven.png" width="1672" height="941" alt="יַלְדָּה, סַבָּא וְרוֹבּוֹט קָטָן מִסְתַּכְּלִים עַל נוּרִית זוֹהֶרֶת עַל שֻׁלְחַן הָעֲבוֹדָה">
+    </section>
+
+    <section id="parts" class="chapter" aria-labelledby="parts-title">
+      <header class="chapter-head">
+        <div>
+          <h2 id="parts-title" tabindex="-1">הַכִּירִי אֶת הַחֲלָקִים</h2>
+          <p class="lead">הִסְתַּכְּלִי בַּתְּמוּנוֹת וּמִצְאִי אֶת הַחֲלָקִים בַּעֲרָכָה.</p>
+        </div>
+        <button class="button listen" type="button" data-audio="parts"><span aria-hidden="true">♪</span> <span class="audio-label">הַקְשִׁיבִי</span></button>
+      </header>
+      <div class="parts-grid">
+        <article class="part"><img src="assets/parts/uno.jpg" alt="לוּחַ אוּנוֹ עִם חוֹרִים שְׁחֹרִים וְשֶׁקַע כֶּסֶף" loading="lazy"><h3>לוּחַ אַרְדּוּאִינוֹ</h3><p>מַחְשֵׁב קָטָן שֶׁמְּבַצֵּעַ הוֹרָאוֹת.</p></article>
+        <article class="part"><img src="assets/parts/led.jpg" alt="נוּרִית אֲדֻמָּה עִם רֶגֶל אֲרֻכָּה וְרֶגֶל קְצָרָה" loading="lazy"><h3>נוּרִית לֵד</h3><p>מְאִירָה כְּשֶׁזֶּרֶם עוֹבֵר דַּרְכָּהּ.</p></article>
+        <article class="part"><img src="assets/parts/resistor.jpg" alt="נַגָּד קָטָן עִם פַּסִּים צִבְעוֹנִיִּים וּשְׁתֵּי רַגְלַיִם" loading="lazy"><h3>נַגָּד</h3><p>מַגְבִּיל אֶת הַזֶּרֶם וְשׁוֹמֵר עַל הַנּוּרִית.</p></article>
+        <article class="part"><img src="assets/parts/jumpers.jpg" alt="חוּטֵי חִבּוּר צִבְעוֹנִיִּים עִם קְצָווֹת מַתַּכְתִּיִּים" loading="lazy"><h3>חוּטֵי חִבּוּר</h3><p>מְחַבְּרִים בֵּין הַחֲלָקִים.</p></article>
+        <article class="part"><img src="assets/parts/breadboard.jpg" alt="לוּחַ חִבּוּרִים לָבָן עִם שׁוּרוֹת חוֹרִים" loading="lazy"><h3>לוּחַ חִבּוּרִים</h3><p>מַחְזִיק אֶת הַחֲלָקִים וּמְחַבֵּר חֶלְקֵי מַעְגָּל.</p></article>
+      </div>
+      <aside class="mascot-note"><img src="assets/mascot.png" alt="" width="76" height="76" loading="lazy"><p>נִיצוֹץ מְבַקֵּשׁ מִמֵּךְ לִמְצֹא אֶת הָרֶגֶל הָאֲרֻכָּה שֶׁל הַנּוּרִית.</p></aside>
+    </section>
+
+    <section id="science" class="chapter" aria-labelledby="science-title">
+      <header class="chapter-head">
+        <div>
+          <h2 id="science-title" tabindex="-1">רֶגַע שֶׁל מַדָּע</h2>
+          <p class="lead">זֶרֶם חַשְׁמַלִּי יָכוֹל לְהַדְלִיק נוּרִית. כְּדֵי שֶׁיַּעֲבֹר, הוּא צָרִיךְ מַסְלוּל סָגוּר. לַמַּסְלוּל הַזֶּה קוֹרְאִים מַעְגָּל.</p>
+        </div>
+        <button class="button listen" type="button" data-audio="science"><span aria-hidden="true">♪</span> <span class="audio-label">הַקְשִׁיבִי</span></button>
+      </header>
+      <div class="activity-grid">
+        <figure class="circuit demo" data-closed="false">
+          <svg viewBox="0 0 460 265" role="img" aria-label="מַסְלוּל עִם מָקוֹר חַשְׁמַל, מַפְסֵק, נַגָּד וְנוּרִית">
+            <rect x="9" y="9" width="442" height="247" rx="27" fill="#e0f3e8"/>
+            <path class="circuit-wire" d="M184 83H105V192H355V83H239"/>
+            <path class="current-flow" d="M105 83H355V192H105Z"/>
+            <g stroke="#173937" stroke-width="5" stroke-linecap="round">
+              <path class="switch-open" d="M184 83l45 -25"/><path class="switch-closed" d="M184 83h55"/>
+              <circle cx="184" cy="83" r="6" fill="#fff"/><circle cx="239" cy="83" r="6" fill="#fff"/>
+              <rect x="83" y="112" width="44" height="51" rx="9" fill="#8bd9c4"/>
+              <path d="M97 127h16m-8-8v16m-8 13h16" stroke-width="3"/>
+              <rect x="330" y="112" width="50" height="53" rx="17" class="circuit-led"/>
+              <path d="M345 144l12-16h-9l-5 13h8" fill="none" stroke-width="3"/>
+              <rect x="195" y="180" width="56" height="24" rx="8" fill="#f9dba0"/>
+              <path d="M207 184v16m9-16v16m9-16v16" stroke="#b9463c" stroke-width="3"/>
+            </g>
+            <path class="circuit-rays" d="M396 117l13-8m-10 28h16m-19 20l13 8" fill="none" stroke="#cc8611" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </figure>
+        <div class="activity-card">
+          <h3>פִּתְחִי וְסִגְרִי אֶת הַמַּעְגָּל</h3>
+          <div class="choice-row" aria-label="מַצַּב הַמַּעְגָּל">
+            <button class="button choice" type="button" data-circuit="open" aria-pressed="true">פָּתוּחַ</button>
+            <button class="button choice" type="button" data-circuit="closed" aria-pressed="false">סָגוּר</button>
+          </div>
+          <p id="circuit-status" class="result" role="status">יֵשׁ רֶוַח בַּמַּסְלוּל. הַנּוּרִית כְּבוּיָה.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="build" class="chapter" aria-labelledby="build-title">
+      <header class="chapter-head">
+        <div>
+          <h2 id="build-title" tabindex="-1">בּוֹאִי נִבְנֶה!</h2>
+          <p class="lead">בַּחֲרִי שָׁלָב וְחַבְּרִי אֶת הַחֵלֶק עִם סַבָּא.</p>
+        </div>
+        <button class="button listen" type="button" data-audio="build"><span aria-hidden="true">♪</span> <span class="audio-label">הַקְשִׁיבִי</span></button>
+      </header>
+      <p class="notice">מְחַבְּרוֹת חֲלָקִים כְּשֶׁכֶּבֶל הַחַשְׁמַל מְנֻתָּק. סַבָּא יְחַבֵּר אוֹתוֹ אַחֲרֵי שֶׁבָּדַק אֶת הַחִבּוּרִים.</p>
+      <div class="build-grid">
+        <figure class="diagram demo">
+          <div class="diagram-image">
+            <img src="assets/wiring.svg" alt="תַּרְשִׁים הַמַּרְאֶה אֶת מְקוֹמוֹת הַחִבּוּר שֶׁל הַחוּטִים, הַנַּגָּד וְהַנּוּרִית" width="740" height="570">
+            <span class="diagram-highlight" aria-hidden="true"></span>
+          </div>
+          <figcaption>הַנִּיחִי אֶת לוּחַ הַחִבּוּרִים כָּךְ שֶׁתּוּכְלִי לִקְרֹא אֶת הַמִּסְפָּרִים.</figcaption>
+        </figure>
+        <div class="build-steps">
+          <details name="build-step" open>
+            <summary><span class="step-number">1</span> חַבְּרִי אֶת הַחוּט הָאָדֹם</summary>
+            <p>מֵהַחֹר <bdi>D8</bdi> בְּאַרְדּוּאִינוֹ אֶל <bdi>A10</bdi> בְּלוּחַ הַחִבּוּרִים.</p>
+          </details>
+          <details name="build-step">
+            <summary><span class="step-number">2</span> הַכְנִיסִי אֶת הַנַּגָּד</summary>
+            <p>רֶגֶל אַחַת בְּ־<bdi>C10</bdi> וְרֶגֶל אַחַת בְּ־<bdi>C15</bdi>.</p>
+          </details>
+          <details name="build-step">
+            <summary><span class="step-number">3</span> הַכְנִיסִי אֶת הַנּוּרִית</summary>
+            <p>הָרֶגֶל הָאֲרֻכָּה בְּ־<bdi>E15</bdi>. הָרֶגֶל הַקְּצָרָה בְּ־<bdi>E17</bdi>.</p>
+          </details>
+          <details name="build-step">
+            <summary><span class="step-number">4</span> חַבְּרִי אֶת הַחוּט הַשָּׁחֹר</summary>
+            <p>מֵהַחֹר <bdi>GND</bdi> בְּאַרְדּוּאִינוֹ אֶל <bdi>A17</bdi> בְּלוּחַ הַחִבּוּרִים.</p>
+          </details>
+          <details name="build-step">
+            <summary><span class="step-number">5</span> רְאִי אֶת הָאוֹר</summary>
+            <p>בַּקְּשִׁי מִסַּבָּא לִבְדֹּק אֶת הַחִבּוּרִים, לְחַבֵּר אֶת הַכֶּבֶל וְלִטְעֹן אֶת הַתָּכְנָה. הַבִּיטִי בַּנּוּרִית!</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="play" class="chapter" aria-labelledby="play-title">
+      <header class="chapter-head">
+        <div>
+          <h2 id="play-title" tabindex="-1">מִשְׂחָק וְנִסּוּיִים</h2>
+          <p class="lead">נַסִּי בַּמָּסָךְ. אַחַר כָּךְ בַּחֲרִי נִסּוּי לַנּוּרִית שֶׁבָּנִית.</p>
+        </div>
+        <button class="button listen" type="button" data-audio="play"><span aria-hidden="true">♪</span> <span class="audio-label">הַקְשִׁיבִי</span></button>
+      </header>
+      <div class="activity-grid">
+        <div class="led-demo demo" data-lit="false" data-color="red">
+          <div class="lamp-art" aria-hidden="true">
+            <div class="lamp-rays">✦</div><div class="lamp-bulb"></div><div class="lamp-base"></div><div class="lamp-legs"></div>
+          </div>
+          <p id="lamp-status" role="status">נוּרִית אֲדֻמָּה · כְּבוּיָה</p>
+        </div>
+        <div class="activity-card controls">
+          <fieldset>
+            <legend>מַה הַנּוּרִית תַּעֲשֶׂה?</legend>
+            <div class="choice-row">
+              <button class="button choice" type="button" data-mode="on" aria-pressed="false">תִּדְלַק</button>
+              <button class="button choice" type="button" data-mode="blink" aria-pressed="false">תְּהַבְהֵב</button>
+              <button class="button choice" type="button" data-mode="off" aria-pressed="true">תִּכְבֶּה</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>בְּאֵיזֶה קֶצֶב?</legend>
+            <div class="choice-row">
+              <button class="button choice" type="button" data-speed="1000" aria-pressed="false">לְאַט</button>
+              <button class="button choice" type="button" data-speed="500" aria-pressed="true">בֵּינֶינוֹנִי</button>
+              <button class="button choice" type="button" data-speed="250" aria-pressed="false">מַהֵר</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>בְּאֵיזֶה צֶבַע?</legend>
+            <div class="choice-row">
+              <button class="button choice color-red" type="button" data-color="red" aria-pressed="true">אָדֹם</button>
+              <button class="button choice color-yellow" type="button" data-color="yellow" aria-pressed="false">צָהֹב</button>
+              <button class="button choice color-green" type="button" data-color="green" aria-pressed="false">יָרֹק</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <aside class="mascot-note"><img src="assets/mascot.png" alt="" width="76" height="76" loading="lazy"><p>בַּחֲרִי מַה לְנַסּוֹת עִם סַבָּא. כְּדֵי לְשַׁנּוֹת קֶצֶב, סַבָּא יְעַדְכֵּן אֶת הַתָּכְנָה. לִפְנֵי שֶׁמַּחֲלִיפִים נוּרִית, מְנַתְּקִים אֶת הַכֶּבֶל.</p></aside>
+    </section>
+
+    <section id="recap" class="chapter" aria-labelledby="recap-title">
+      <header class="chapter-head">
+        <div>
+          <h2 id="recap-title" tabindex="-1">מָה גִּלִּינוּ הַיּוֹם?</h2>
+          <p class="lead">הַנּוּרִית מְאִירָה כְּשֶׁזֶּרֶם עוֹבֵר דַּרְכָּהּ. הַתָּכְנָה אוֹמֶרֶת לַלּוּחַ מָתַי לְהַדְלִיק וּמָתַי לְכַבּוֹת.</p>
+        </div>
+        <button class="button listen" type="button" data-audio="recap"><span aria-hidden="true">♪</span> <span class="audio-label">הַקְשִׁיבִי</span></button>
+      </header>
+      <div class="recap-grid">
+        <div class="quiz">
+          <div class="quiz-card">
+            <h3>מָתַי יָכוֹל לַעֲבֹר זֶרֶם?</h3>
+            <div class="choice-row">
+              <button type="button" class="button choice" aria-pressed="false" data-answer="false">בְּמַעְגָּל פָּתוּחַ</button>
+              <button type="button" class="button choice" aria-pressed="false" data-answer="true">בְּמַעְגָּל סָגוּר</button>
+            </div>
+            <p class="quiz-feedback" role="status"></p>
+          </div>
+          <div class="quiz-card">
+            <h3>מִי מַגְבִּיל אֶת הַזֶּרֶם בַּמַּעְגָּל?</h3>
+            <div class="choice-row">
+              <button type="button" class="button choice" aria-pressed="false" data-answer="true">הַנַּגָּד</button>
+              <button type="button" class="button choice" aria-pressed="false" data-answer="false">לוּחַ הַחִבּוּרִים</button>
+            </div>
+            <p class="quiz-feedback" role="status"></p>
+          </div>
+          <div class="quiz-card">
+            <h3>מִי אוֹמֶרֶת לַלּוּחַ מָתַי לְהַדְלִיק?</h3>
+            <div class="choice-row">
+              <button type="button" class="button choice" aria-pressed="false" data-answer="false">הַנּוּרִית</button>
+              <button type="button" class="button choice" aria-pressed="false" data-answer="true">הַתָּכְנָה</button>
+            </div>
+            <p class="quiz-feedback" role="status"></p>
+          </div>
+        </div>
+        <div class="medal-card">
+          <div class="medal" aria-hidden="true"><img src="assets/mascot.png" alt="" width="144" height="144" loading="lazy"></div>
+          <h3>מֵדַלְיַת הַמַּמְצִיאָה הַצְּעִירָה</h3>
+          <button class="button primary" type="button" id="accept-medal" aria-pressed="false">קַבְּלִי אֶת הַמֵּדַלְיָה</button>
+          <p id="medal-result" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="chapter guide" aria-labelledby="guide-title">
+      <header class="chapter-head">
+        <div><h2 id="guide-title" tabindex="-1">מדריך לסבא</h2><p class="lead">קסם האור · ELEGOO UNO R3 Super Starter Kit · כ־20–30 דקות</p></div>
+        <div class="actions guide-actions">
+          <button id="print-guide" type="button" class="button primary">הדפס מדריך</button>
+          <a id="download-sketch" class="button" href="assets/KesemHaor/KesemHaor.ino" download="KesemHaor.ino">הורד את הקוד</a>
+        </div>
+      </header>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>רכיבים והכנה</h3>
+          <ul>
+            <li>לוח <bdi>ELEGOO UNO R3</bdi> וכבל נתונים <bdi>USB</bdi> המתאים לשקע בלוח.</li>
+            <li>לוח חיבורים ללא הלחמה (לוח <bdi>830</bdi> נקודות מהערכה).</li>
+            <li>נורית אדומה <bdi>5 mm</bdi>, עם שתי רגליים. לניסוי הצבע הכינו גם נורית צהובה או ירוקה בעלת שתי רגליים.</li>
+            <li>נגד אחד של <bdi>220 Ω</bdi>. בדגם עם ארבע טבעות, חפשו אדום, אדום, חום, זהב. במקרה של ספק, מדדו כשהנגד מנותק.</li>
+            <li>שני חוטי חיבור זכר־זכר. אדום ל־<bdi>D8</bdi> ושחור ל־<bdi>GND</bdi> יעזרו לעקוב אחר התרשים.</li>
+          </ul>
+          <p>התקן מראש את <a href="https://www.arduino.cc/en/software">Arduino IDE</a> במחשב. פתח את הקובץ <bdi>KesemHaor.ino</bdi> בתיקייה בשם <bdi>KesemHaor</bdi>. אם התוכנה מציעה ליצור את התיקייה עבור הקובץ, אשר את ההצעה. בדוק מראש שהלוח והכבל מזוהים.</p>
+        </div>
+        <div class="guide-card">
+          <h3>בונים יחד</h3>
+          <p>תן לה לזהות את החלקים, למצוא את רגלי הנורית, להכניס את הרכיבים ולנחש מה יקרה. בדוק את המיקומים ואת הקוטביות, חבר את כבל הנתונים והעלה את התוכנה.</p>
+          <p>בחרו יחד אילו חלקים לפתוח. אחרי ההבהוב הראשון אפשר לצפות, לנחש ולשנות דבר אחד בכל פעם. כשמחליפים צבע, בקש ממנה להסביר איפה תיכנס הרגל הארוכה.</p>
+          <h3>בטיחות</h3>
+          <p>נתק את כבל ה־<bdi>USB</bdi> לפני חיווט או החלפת רכיב. השתמש ב־<bdi>USB</bdi> כמקור מתח יחיד. השאר את הנגד בטור עם הנורית והרחיק חלקים קטנים מפה ומילדים קטנים.</p>
+        </div>
+      </div>
+
+      <div class="guide-card wiring-card">
+        <h3>תרשים החיווט</h3>
+        <figure class="diagram guide-diagram">
+          <img src="assets/wiring.svg" alt="D8 מחובר ל-A10, הנגד מחבר C10 ל-C15, הרגל הארוכה ב-E15, הרגל הקצרה ב-E17 ו-A17 מחובר ל-GND" width="740" height="570">
+        </figure>
+        <ol>
+          <li>חוט אדום מ־<bdi>D8</bdi> (מסומן <bdi>8</bdi>) ל־<bdi>A10</bdi>.</li>
+          <li>נגד <bdi>220 Ω</bdi> בין <bdi>C10</bdi> ל־<bdi>C15</bdi>. לנגד אין כיוון.</li>
+          <li>רגל ארוכה של הנורית (אנודה) ל־<bdi>E15</bdi>. רגל קצרה (קתודה, בצד השטוח) ל־<bdi>E17</bdi>. אם הרגליים צמודות, פסק אותן בעדינות כדי להכניס אותן לחורים.</li>
+          <li>חוט שחור מ־<bdi>A17</bdi> ל־<bdi>GND</bdi> בלוח. בתרשים החיבור ל־<bdi>GND</bdi> שליד <bdi>AREF</bdi>.</li>
+        </ol>
+        <p>החורים <bdi>A–E</bdi> בעלי אותו מספר מחוברים בתוך לוח החיבורים. השתמשו בצד <bdi>A–E</bdi> של התעלה המרכזית, ללא שימוש בפסי המתח. כך מתקבל המסלול <bdi class="signal">D8 → 220 Ω → LED → GND</bdi>.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>העלאת התוכנה והניסויים</h3>
+          <ol>
+            <li>חבר את הלוח למחשב באמצעות כבל הנתונים.</li>
+            <li>ב־<bdi>Arduino IDE</bdi> בחר לוח <bdi>Arduino Uno</bdi> ואת היציאה של הלוח. התקן את <bdi>Arduino AVR Boards</bdi> אם מתבקשים.</li>
+            <li>לחץ על <bdi>Verify</bdi> ואז <bdi>Upload</bdi>. הנורית החיצונית אמורה להידלק לחצי שנייה ולכבות לחצי שנייה, שוב ושוב.</li>
+            <li>לאור רציף הגדר <code>BLINK_LED = false</code> והעלה שוב. להבהוב, החזר <code>true</code>. שנה <code>STEP_MS</code> ל־<bdi>1000</bdi> להבהוב איטי או ל־<bdi>250</bdi> להבהוב מהיר יותר, והעלה שוב.</li>
+            <li>לניסוי הצבע נתק את הכבל, החלף את הנורית באותם החורים ובאותה קוטביות, בדוק את החיבור וחבר שוב.</li>
+          </ol>
+        </div>
+        <div class="guide-card">
+          <h3>הקוד המלא</h3>
+          <pre dir="ltr"><code id="sketch-source">const byte LED_PIN = 8;
+const bool BLINK_LED = true;
+const unsigned long STEP_MS = 500;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, HIGH);
+}
+
+void loop() {
+  if (BLINK_LED) {
+    delay(STEP_MS);
+    digitalWrite(LED_PIN, LOW);
+    delay(STEP_MS);
+    digitalWrite(LED_PIN, HIGH);
+  }
+}</code></pre>
+        </div>
+        <div class="guide-card">
+          <h3>מה קורה במעגל?</h3>
+          <p><code>pinMode</code> מגדיר את <bdi>D8</bdi> כיציאה. במצב <code>HIGH</code> היציאה של הלוח היא בערך <bdi>5 V</bdi> ללא עומס. יש הפרש מתח מול <bdi>GND</bdi>, וזרם יכול לעבור דרך הנגד והנורית כשהקוטביות נכונה. במצב <code>LOW</code> היציאה קרובה למתח <bdi>GND</bdi> והנורית נכבית.</p>
+          <p>אפשר להראות שהנגד מגביל את הזרם, שהנורית מוארת בכיוון אחד, ושכל השהיה בקוד קובעת את משך אחד מחצאי ההבהוב.</p>
+        </div>
+        <div class="guide-card">
+          <h3>פתרון תקלות</h3>
+          <dl>
+            <dt>אין יציאה לבחירה</dt><dd>נסה כבל נתונים תקין ושקע <bdi>USB</bdi> אחר. בדוק אם מערכת ההפעלה מזהה את הלוח ואם נדרש דרייבר לדגם שבידך.</dd>
+            <dt>ההעלאה נכשלה</dt><dd>בדוק שנבחרו <bdi>Arduino Uno</bdi> והיציאה של הלוח. סגור את הצג הטורי ונסה שוב.</dd>
+            <dt>העלאה הצליחה והנורית כבויה</dt><dd>נתק את הכבל. בדוק <bdi>D8</bdi>, <bdi>GND</bdi>, את מספרי החורים ואת רגלי הנורית. הנורית הקטנה שעל הלוח אינה הנורית שבניסוי.</dd>
+            <dt>הנורית דולקת ברצף</dt><dd>בדוק ש־<code>BLINK_LED</code> מוגדר <code>true</code> ושהעלית את הגרסה העדכנית.</dd>
+          </dl>
+        </div>
+      </div>
+      <details class="credits">
+        <summary>מקורות וקרדיטים</summary>
+        <p>לעיון נוסף, היעזרו ב־<a href="https://docs.arduino.cc/tutorials/uno-rev3/Blink/">Arduino Blink</a>, <a href="https://docs.arduino.cc/hardware/uno-rev3/">Arduino UNO R3</a>, <a href="https://global.elegoo.com/blogs/arduino-projects/elegoo-uno-project-super-starter-kit-tutorial">מדריך ערכת ELEGOO</a>.</p>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg">צילום לוח UNO R3</a> מאת SparkFun Electronics, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+          <li>צילומי <a href="https://commons.wikimedia.org/wiki/File:5_mm_Red_LED.jpg">הנורית</a>, <a href="https://commons.wikimedia.org/wiki/File:220_ohms_5%25_axial_resistor.jpg">הנגד</a> ו<a href="https://commons.wikimedia.org/wiki/File:A_few_Jumper_Wires.jpg">החוטים</a> מאת oomlout, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Electronics-White-Breadboard.jpg">צילום לוח החיבורים</a> מאת Evan-Amos, נחלת הכלל.</li>
+          <li>קריינות סינתטית בקול <a href="https://huggingface.co/thewh1teagle/piper-he-noa">Noa</a> מאת thewh1teagle, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+          <li>גופן Heebo, <a href="assets/heebo-license.txt">רישיון OFL</a>.</li>
+        </ul>
+        <p>איורי הסיפור והדמות נוצרו עבור החוברת.</p>
+      </details>
+    </section>
+
+    <p class="sr-only" id="audio-status" role="status"></p>
+  </main>
+  <footer class="shell site-footer"><a href="#intro">קֶסֶם הָאוֹר</a><a href="#guide">מַדְרִיךְ לְסַבָּא</a></footer>
+</body>
+</html>
